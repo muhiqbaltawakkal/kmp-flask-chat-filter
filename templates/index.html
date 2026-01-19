@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aplikasi Deteksi Kata Terlarang pada Chat Menggunakan Algoritma KMP</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="bg-blur"></div>
+
+  <main class="wrap">
+    <section class="card">
+      <header class="header">
+        <div class="badge">KMP • String Matching</div>
+        <h1>Aplikasi Deteksi Kata Terlarang pada Chat<br/>Menggunakan Algoritma KMP</h1>
+        <p class="sub">
+          Deteksi cepat berbasis <b>Knuth–Morris–Pratt</b> untuk memfilter kata/frasal toxic pada pesan chat.
+        </p>
+      </header>
+
+      <div class="panel">
+        <label for="message" class="label">Pesan Chat</label>
+
+        <textarea id="message" rows="4" placeholder="Tulis pesan kamu di sini..."></textarea>
+
+        <div class="row">
+          <div class="meta">
+            <span id="charCount">0</span> karakter
+            <span class="dot">•</span>
+            <span id="wordCount">0</span> kata
+          </div>
+
+          <div class="actions">
+            <button class="btn ghost" type="button" onclick="resetPesan()">Reset</button>
+            <button class="btn" type="button" onclick="cekPesan()">Cek Pesan</button>
+          </div>
+        </div>
+
+        <div id="result" class="result"></div>
+
+        <div class="footnote">
+          <span class="pill">Dataset: 100 kata</span>
+          <span class="pill">Normalisasi: lower + hapus tanda baca</span>
+          <span class="pill">Mode: real-time</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>© 2026 • Prototype Filtering Chat • Algoritma KMP</small>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
